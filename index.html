@@ -1,1 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Indusvision AI — AI Visual Creator Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of an AI visual creator. Browse a gallery of AI-made visuals, product designs, packaging, ad concepts, logos, animations and apps, then get in touch. Modern, editorial design with a drifting reel of artwork and a filterable gallery, similar to a creative studio or designer portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f0fa;--fg:#150f2e;--mut:#5f5a78;--line:#d9d4ee;--card:#fff;--a:#6a3df5;--hot:#e6177f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0b24;--fg:#f1eefc;--mut:#a49ec4;--line:#2a2350;--card:#17123a;--a:#a48bff;--hot:#ff4d9d}}
+:root[data-theme="dark"]{--bg:#0f0b24;--fg:#f1eefc;--mut:#a49ec4;--line:#2a2350;--card:#17123a;--a:#a48bff;--hot:#ff4d9d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+h1,h2,h3,.wm,.mail{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wm{font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.nav nav a{margin-left:26px;font-size:.92rem;color:var(--mut)}
+.nav nav a:hover{color:var(--fg)}
+.nav nav a.ct{color:var(--bg);background:var(--fg);padding:8px 16px;border-radius:10px;margin-left:22px}
+section{padding:13vh 6vw 0}
+section.hero{padding:10vh 0 0}
+.hp{padding:0 6vw}
+h1{font-size:clamp(2.7rem,8.6vw,7.4rem);line-height:.97;letter-spacing:-.045em;font-weight:800;max-width:13ch}
+.sub{max-width:54ch;margin-top:30px;color:var(--mut);font-size:1.12rem}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{padding:14px 24px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:transform .2s}
+.btn.p{background:var(--a);color:#fff;border-color:var(--a)}
+.btn:hover{transform:translateY(-2px)}
+.reel{overflow:hidden;margin-top:9vh;display:grid;gap:14px}
+.row{display:flex;gap:14px;width:max-content;animation:drift 80s linear infinite}
+.row.r2{animation-direction:reverse;animation-duration:95s}
+.row img{height:clamp(150px,21vw,250px);width:auto;border-radius:14px;display:block}
+@keyframes drift{to{transform:translateX(-50%)}}
+.note{padding:20px 6vw 0;color:var(--mut);font-size:.92rem}
+.note a{color:var(--fg);border-bottom:1px solid var(--a)}
+h2{font-size:clamp(2.1rem,5.4vw,3.9rem);letter-spacing:-.04em;line-height:1;font-weight:800;margin-bottom:12px}
+.lead{color:var(--mut);max-width:56ch}
+.f{display:flex;gap:6px;overflow-x:auto;margin:28px 0 26px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:10;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+.f button{flex:none;font:inherit;font-weight:500;background:none;border:0;border-radius:9px;color:var(--mut);padding:7px 15px;cursor:pointer}
+.f button:hover{color:var(--fg)}
+.f button.on{background:var(--fg);color:var(--bg)}
+.gal{column-count:3;column-gap:14px}
+.g{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.g img{display:block;width:100%;height:auto;transition:transform .5s}
+.g:hover img{transform:scale(1.03)}
+.g figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(8,4,24,.78));color:#fff;display:flex;flex-direction:column;opacity:0;transition:opacity .25s}
+.g:hover figcaption{opacity:1}
+.g figcaption b{font-size:.92rem;font-weight:600}.g figcaption span{font-size:.78rem;opacity:.8}
+.g.hide{display:none}
+.g[data-c="anim"]:after,.g[data-c="reels"]:after{content:"\25B6";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--hot);color:#fff;font-size:.7rem;display:flex;align-items:center;justify-content:center;padding-left:2px}
+@media (hover:none){.g figcaption{opacity:1;padding-top:22px}}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(10,6,28,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}#lb img,#lb video{max-width:100%;max-height:100%;border-radius:10px}#lb video{display:none;cursor:default}#lb.v video{display:block}#lb.v img{display:none}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:34px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.app img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top}
+.cb{padding:20px 22px 24px}
+.cb h3{font-size:1.2rem;letter-spacing:-.02em;margin-bottom:6px}
+.cb p{color:var(--mut);font-size:.93rem}
+.cb small{display:block;margin-top:12px;font-size:.82rem;color:var(--a);font-weight:600}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:48px 7vw;margin-top:34px}
+.stmt{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.5rem,3.1vw,2.3rem);line-height:1.2;letter-spacing:-.025em;font-weight:600}
+.dis{list-style:none;padding:0}
+.dis li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.dis li:last-child{border-bottom:1px solid var(--line)}
+.dis span{color:var(--mut);font-size:.9rem;text-align:right}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:64px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--fg);padding-top:16px}
+.steps li:before{content:counter(s);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;color:var(--a);display:block;margin-bottom:4px}
+.steps b{display:block;font-size:1.1rem;margin-bottom:4px}
+.steps p{color:var(--mut);font-size:.93rem}
+section#contact{padding:15vh 6vw 9vh}
+.mail{display:inline-block;margin-top:30px;font-weight:700;font-size:clamp(1.4rem,5vw,3.4rem);letter-spacing:-.035em;border-bottom:3px solid var(--a);word-break:break-all}
+.soc{margin-top:22px;color:var(--mut)}
+.soc a{color:var(--fg);border-bottom:1px solid var(--line)}
+footer{padding:26px 6vw;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line)}
+@media (max-width:900px){.gal{column-count:2;column-gap:10px}.g{margin-bottom:10px}}
+@media (max-width:560px){.nav nav a:not(.ct){display:none}}
+@media (prefers-reduced-motion:reduce){.row{animation:none}.reel{overflow-x:auto}html{scroll-behavior:auto}}
+.f a{flex:none;padding:7px 15px;border-radius:9px;color:var(--mut);font-weight:500}
+.f a:hover{color:var(--fg)}
+.f a small{opacity:.6;margin-left:4px}
+.grp{margin-top:64px;scroll-margin-top:130px}
+.grp h3{font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:-.035em;font-weight:800;margin-bottom:6px}
+.grp h3 span{font-family:"DM Sans",system-ui,sans-serif;font-size:.9rem;font-weight:500;color:var(--mut);margin-left:6px}
+.grp .gal{margin-top:24px}
+.grp.cl .g:nth-child(n+13){display:none}
+.more{display:block;margin:6px auto 0;font:inherit;font-weight:600;background:var(--fg);color:var(--bg);border:0;border-radius:12px;padding:13px 26px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="nav"><a class="wm" href="#top">Indusvision AI</a><nav><a href="#gallery">Work</a><a href="#apps">Apps</a><a href="#about">About</a><a class="ct" href="#contact">Contact</a></nav></header>
+<section class="hero" id="top">
+<div class="hp">
+<h1>Brands, motion and products, made with AI.</h1>
+<p class="sub">I’m Indusvision AI, a visual creator. I make logos, posters, animations, ad campaigns and product designs, and I build apps, all directed by me and generated with AI.</p>
+<div class="cta"><a class="btn p" href="#gallery">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<div class="reel" aria-hidden="true"><div class="row r1"></div><div class="row r2"></div></div>
+<p class="note"><span id="cnt">0</span> projects below. More on Instagram at <a href="https://www.instagram.com/Indusvision_AI" target="_blank" rel="noopener">@Indusvision_AI</a>.</p>
+</section>
 
+<section id="gallery">
+<h2>Work</h2>
+<p class="lead">Everything here was made with AI. Tap any piece to enlarge it.</p>
+<nav class="f"><a href="#g-anim">Animation <small>33</small></a><a href="#g-reels">Ad Reels <small>5</small></a><a href="#g-art">Art <small>7</small></a><a href="#g-adimg">Ads <small>2</small></a><a href="#g-pack">Packaging <small>4</small></a><a href="#g-logo">Logos & Posters <small>9</small></a><a href="#g-product">Product Design <small>14</small></a><a href="#g-model">3D Modeling <small>2</small></a></nav>
+<div class="grp cl" id="g-anim"><h3>Animation <span>33</span></h3><p class="lead">Animated videos in many styles: characters, miniatures, food, fashion and robotic creatures.</p><div class="gal">
+<figure class="g" data-c="anim"><img src="img/001.jpg" alt="Baghali Ghatogh" loading="lazy" decoding="async"><figcaption><b>Baghali Ghatogh</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/002.jpg" alt="Mirza Ghasemi" loading="lazy" decoding="async"><figcaption><b>Mirza Ghasemi</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/003.jpg" alt="Persepolis Couture" loading="lazy" decoding="async"><figcaption><b>Persepolis Couture</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/004.jpg" alt="Gilan Panir Bereshteh" loading="lazy" decoding="async"><figcaption><b>Gilan Panir Bereshteh</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/005.jpg" alt="Pineapple Chef Character" loading="lazy" decoding="async"><figcaption><b>Pineapple Chef Character</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/006.jpg" alt="Glass Pepper Cut" loading="lazy" decoding="async"><figcaption><b>Glass Pepper Cut</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/007.jpg" alt="Underwater Dreamscape" loading="lazy" decoding="async"><figcaption><b>Underwater Dreamscape</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/008.jpg" alt="Cherry Blossom Dragonfly" loading="lazy" decoding="async"><figcaption><b>Cherry Blossom Dragonfly</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/009.jpg" alt="Neon Circuitry Portrait" loading="lazy" decoding="async"><figcaption><b>Neon Circuitry Portrait</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/010.jpg" alt="Blue Tulle Portrait" loading="lazy" decoding="async"><figcaption><b>Blue Tulle Portrait</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/011.jpg" alt="Peacock Relief Portrait" loading="lazy" decoding="async"><figcaption><b>Peacock Relief Portrait</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/012.jpg" alt="Ducklings in Persian Soup" loading="lazy" decoding="async"><figcaption><b>Ducklings in Persian Soup</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/013.jpg" alt="Herb Washing at the Fountain" loading="lazy" decoding="async"><figcaption><b>Herb Washing at the Fountain</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/014.jpg" alt="Cyber Helmet Portrait" loading="lazy" decoding="async"><figcaption><b>Cyber Helmet Portrait</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/015.jpg" alt="Miniature Workers, Neck Tattoo" loading="lazy" decoding="async"><figcaption><b>Miniature Workers, Neck Tattoo</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/016.jpg" alt="Crystal Turtle" loading="lazy" decoding="async"><figcaption><b>Crystal Turtle</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/017.jpg" alt="Glass Aquarium Stairs" loading="lazy" decoding="async"><figcaption><b>Glass Aquarium Stairs</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/018.jpg" alt="3D Girl on a Bicycle" loading="lazy" decoding="async"><figcaption><b>3D Girl on a Bicycle</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/019.jpg" alt="Cat Washing a Tomato" loading="lazy" decoding="async"><figcaption><b>Cat Washing a Tomato</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/020.jpg" alt="Cyber Portrait, Orange Helmet" loading="lazy" decoding="async"><figcaption><b>Cyber Portrait, Orange Helmet</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/021.jpg" alt="Miniature Chefs on the Grill" loading="lazy" decoding="async"><figcaption><b>Miniature Chefs on the Grill</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/022.jpg" alt="One Day in Lisboa" loading="lazy" decoding="async"><figcaption><b>One Day in Lisboa</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/023.jpg" alt="Mechanical Parrot" loading="lazy" decoding="async"><figcaption><b>Mechanical Parrot</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/024.jpg" alt="Rose Bun Village" loading="lazy" decoding="async"><figcaption><b>Rose Bun Village</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/025.jpg" alt="Mechanical Eagle" loading="lazy" decoding="async"><figcaption><b>Mechanical Eagle</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/026.jpg" alt="Neon DJ Kid, 3D Character" loading="lazy" decoding="async"><figcaption><b>Neon DJ Kid, 3D Character</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/027.jpg" alt="Giant Woman, Miniature Builders" loading="lazy" decoding="async"><figcaption><b>Giant Woman, Miniature Builders</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/028.jpg" alt="Water Magic Anime Heroine" loading="lazy" decoding="async"><figcaption><b>Water Magic Anime Heroine</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/029.jpg" alt="Mechanical Owl" loading="lazy" decoding="async"><figcaption><b>Mechanical Owl</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/030.jpg" alt="Aquarium Staircase" loading="lazy" decoding="async"><figcaption><b>Aquarium Staircase</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/031.jpg" alt="Flower Updo Portrait" loading="lazy" decoding="async"><figcaption><b>Flower Updo Portrait</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/032.jpg" alt="Cyber Head, Purple Circuits" loading="lazy" decoding="async"><figcaption><b>Cyber Head, Purple Circuits</b><span>Animation</span></figcaption></figure>
+<figure class="g" data-c="anim"><img src="img/033.jpg" alt="Cyber Head, Cosmic Mind" loading="lazy" decoding="async"><figcaption><b>Cyber Head, Cosmic Mind</b><span>Animation</span></figcaption></figure>
+</div><button class="more" data-t="Show all 33">Show all 33</button></div>
+<div class="grp" id="g-reels"><h3>Ad Reels <span>5</span></h3><p class="lead">Short promotional reels and teasers for products and brands.</p><div class="gal">
+<figure class="g" data-c="reels"><img src="img/034.jpg" alt="Perfume Ad Teaser" loading="lazy" decoding="async"><figcaption><b>Perfume Ad Teaser</b><span>Ad Reels</span></figcaption></figure>
+<figure class="g" data-c="reels"><img src="img/035.jpg" alt="Candle Ad Teaser" loading="lazy" decoding="async"><figcaption><b>Candle Ad Teaser</b><span>Ad Reels</span></figcaption></figure>
+<figure class="g" data-c="reels"><img src="img/036.jpg" alt="Hair Oil Ad Teaser" loading="lazy" decoding="async"><figcaption><b>Hair Oil Ad Teaser</b><span>Ad Reels</span></figcaption></figure>
+<figure class="g" data-c="reels"><img src="img/037.jpg" alt="Sneaker Teaser" loading="lazy" decoding="async"><figcaption><b>Sneaker Teaser</b><span>Ad Reels</span></figcaption></figure>
+<figure class="g" data-c="reels"><img src="img/038.jpg" alt="Compal x Lidl Ad Teaser" loading="lazy" decoding="async"><figcaption><b>Compal x Lidl Ad Teaser</b><span>Ad Reels</span></figcaption></figure>
+</div></div>
+<div class="grp" id="g-art"><h3>Image Art <span>7</span></h3><p class="lead">Illustrations, portraits and AI art in different styles.</p><div class="gal">
+<figure class="g" data-c="art"><img src="img/039.jpg" alt="Royal Persian Gown" loading="lazy" decoding="async"><figcaption><b>Royal Persian Gown</b><span>Image Art</span></figcaption></figure>
+<figure class="g" data-c="art"><img src="img/040.jpg" alt="Floral Couture Runway" loading="lazy" decoding="async"><figcaption><b>Floral Couture Runway</b><span>Image Art</span></figcaption></figure>
+<figure class="g" data-c="art"><img src="img/041.jpg" alt="Sculptural Tree Headpiece" loading="lazy" decoding="async"><figcaption><b>Sculptural Tree Headpiece</b><span>Image Art</span></figcaption></figure>
+<figure class="g" data-c="art"><img src="img/042.jpg" alt="Retro Car, Neon City" loading="lazy" decoding="async"><figcaption><b>Retro Car, Neon City</b><span>Image Art</span></figcaption></figure>
+<figure class="g" data-c="art"><img src="img/043.jpg" alt="Relief Portrait with Ruby Jewelry" loading="lazy" decoding="async"><figcaption><b>Relief Portrait with Ruby Jewelry</b><span>Image Art</span></figcaption></figure>
+<figure class="g" data-c="art"><img src="img/044.jpg" alt="Miniature Grape Harvest" loading="lazy" decoding="async"><figcaption><b>Miniature Grape Harvest</b><span>Image Art</span></figcaption></figure>
+<figure class="g" data-c="art"><img src="img/045.jpg" alt="Paper Relief, Spring Walk" loading="lazy" decoding="async"><figcaption><b>Paper Relief, Spring Walk</b><span>Image Art</span></figcaption></figure>
+</div></div>
+<div class="grp" id="g-adimg"><h3>Ad Images <span>2</span></h3><p class="lead">Advertising visuals and campaign concepts.</p><div class="gal">
+<figure class="g" data-c="adimg"><img src="img/046.jpg" alt="Giant Chip Bag Pop-up" loading="lazy" decoding="async"><figcaption><b>Giant Chip Bag Pop-up</b><span>Ad Images</span></figcaption></figure>
+<figure class="g" data-c="adimg"><img src="img/047.jpg" alt="Purple Cake Reveal" loading="lazy" decoding="async"><figcaption><b>Purple Cake Reveal</b><span>Ad Images</span></figcaption></figure>
+</div></div>
+<div class="grp" id="g-pack"><h3>Packaging <span>4</span></h3><p class="lead">Packaging concepts for food, fragrance and baby products.</p><div class="gal">
+<figure class="g" data-c="pack"><img src="img/048.jpg" alt="Saffron Packaging" loading="lazy" decoding="async"><figcaption><b>Saffron Packaging</b><span>Packaging</span></figcaption></figure>
+<figure class="g" data-c="pack"><img src="img/049.jpg" alt="Botanical Perfume Packaging" loading="lazy" decoding="async"><figcaption><b>Botanical Perfume Packaging</b><span>Packaging</span></figcaption></figure>
+<figure class="g" data-c="pack"><img src="img/050.jpg" alt="Saffron Gift Box" loading="lazy" decoding="async"><figcaption><b>Saffron Gift Box</b><span>Packaging</span></figcaption></figure>
+<figure class="g" data-c="pack"><img src="img/051.jpg" alt="Baby Bottle Packaging" loading="lazy" decoding="async"><figcaption><b>Baby Bottle Packaging</b><span>Packaging</span></figcaption></figure>
+</div></div>
+<div class="grp" id="g-logo"><h3>Logos, Posters & Cards <span>9</span></h3><p class="lead">Logo design, brand identities, business cards and posters.</p><div class="gal">
+<figure class="g" data-c="logo"><img src="img/052.jpg" alt="AI Creative Studio Brand Card" loading="lazy" decoding="async"><figcaption><b>AI Creative Studio Brand Card</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/053.jpg" alt="Brand Card Concept" loading="lazy" decoding="async"><figcaption><b>Brand Card Concept</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/054.jpg" alt="Luma Café Brand Mockups" loading="lazy" decoding="async"><figcaption><b>Luma Café Brand Mockups</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/055.jpg" alt="Amelie Pâtisserie, Logo Process" loading="lazy" decoding="async"><figcaption><b>Amelie Pâtisserie, Logo Process</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/056.jpg" alt="Indusvision AI Brand Story" loading="lazy" decoding="async"><figcaption><b>Indusvision AI Brand Story</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/057.jpg" alt="Luma Café Logo" loading="lazy" decoding="async"><figcaption><b>Luma Café Logo</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/058.jpg" alt="Amelie Pâtisserie, Brand Pattern" loading="lazy" decoding="async"><figcaption><b>Amelie Pâtisserie, Brand Pattern</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/059.jpg" alt="Indusvision AI 3D Logo Scene" loading="lazy" decoding="async"><figcaption><b>Indusvision AI 3D Logo Scene</b><span>Logos, Posters & Cards</span></figcaption></figure>
+<figure class="g" data-c="logo"><img src="img/060.jpg" alt="Cappuccino Ad Poster" loading="lazy" decoding="async"><figcaption><b>Cappuccino Ad Poster</b><span>Logos, Posters & Cards</span></figcaption></figure>
+</div></div>
+<div class="grp cl" id="g-product"><h3>Product Design <span>14</span></h3><p class="lead">Sketches, concepts and product sheets.</p><div class="gal">
+<figure class="g" data-c="product"><img src="img/061.jpg" alt="Helmet Design Sketch" loading="lazy" decoding="async"><figcaption><b>Helmet Design Sketch</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/062.jpg" alt="Thermometer Design Sketch" loading="lazy" decoding="async"><figcaption><b>Thermometer Design Sketch</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/063.jpg" alt="Ergonomic Mouse Sketch" loading="lazy" decoding="async"><figcaption><b>Ergonomic Mouse Sketch</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/064.jpg" alt="Wall Bin Design Sketch" loading="lazy" decoding="async"><figcaption><b>Wall Bin Design Sketch</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/065.jpg" alt="Print-on-Demand Merch Collection" loading="lazy" decoding="async"><figcaption><b>Print-on-Demand Merch Collection</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/066.jpg" alt="Fox Backpack Collection" loading="lazy" decoding="async"><figcaption><b>Fox Backpack Collection</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/067.jpg" alt="Giraffe Notebook Series" loading="lazy" decoding="async"><figcaption><b>Giraffe Notebook Series</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/068.jpg" alt="Marva Brush Product Sheet" loading="lazy" decoding="async"><figcaption><b>Marva Brush Product Sheet</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/069.jpg" alt="Farfarak, Urban Furniture Concept" loading="lazy" decoding="async"><figcaption><b>Farfarak, Urban Furniture Concept</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/070.jpg" alt="Mine Escape, Card Game Design" loading="lazy" decoding="async"><figcaption><b>Mine Escape, Card Game Design</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/071.jpg" alt="Iran Map Signet Ring" loading="lazy" decoding="async"><figcaption><b>Iran Map Signet Ring</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/072.jpg" alt="Coral-Inspired Brush Concept" loading="lazy" decoding="async"><figcaption><b>Coral-Inspired Brush Concept</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/073.jpg" alt="Farfarak, Festival Selection" loading="lazy" decoding="async"><figcaption><b>Farfarak, Festival Selection</b><span>Product Design</span></figcaption></figure>
+<figure class="g" data-c="product"><img src="img/074.jpg" alt="Iran Map Cutout Ring" loading="lazy" decoding="async"><figcaption><b>Iran Map Cutout Ring</b><span>Product Design</span></figcaption></figure>
+</div><button class="more" data-t="Show all 14">Show all 14</button></div>
+<div class="grp" id="g-model"><h3>3D Modeling <span>2</span></h3><p class="lead">3D models and product renders.</p><div class="gal">
+<figure class="g" data-c="model"><img src="img/075.jpg" alt="Solar Table Lamp" loading="lazy" decoding="async"><figcaption><b>Solar Table Lamp</b><span>3D Modeling</span></figcaption></figure>
+<figure class="g" data-c="model"><img src="img/076.jpg" alt="Solar Lamp, 3D Model" loading="lazy" decoding="async"><figcaption><b>Solar Lamp, 3D Model</b><span>3D Modeling</span></figcaption></figure>
+</div></div>
+<div class="cta" style="margin-top:36px"><a class="btn" href="https://www.instagram.com/Indusvision_Ai" target="_blank" rel="noopener">See more on Instagram →</a></div>
+</section>
+<div id="lb"><img alt=""><video controls playsinline loop></video></div>
+
+<section id="apps">
+<h2 class="rv">Apps</h2>
+<p class="lead rv">Mobile apps I designed and built with AI, from concept and UI to a working product.</p>
+<div class="apps">
+<article class="card app rv"><img src="img/077.jpg" alt="Olá Portuguese learning app" loading="lazy"><div class="cb"><h3>Olá — Learn Portuguese</h3><p>A gamified Portuguese course for Persian speakers, with real-life dialogues, audio, translations and progress tracking.</p><small>Education · Language</small></div></article><article class="card app rv"><img src="img/078.jpg" alt="Makeup learning app" loading="lazy"><div class="cb"><h3>Beauty &amp; Makeup Studio</h3><p>A guided makeup learning app: choose your eye shape and shadow palette, then get tailored step-by-step technique tips.</p><small>Lifestyle · Beauty</small></div></article><article class="card app rv"><img src="img/079.jpg" alt="Grade 4 math learning app" loading="lazy"><div class="cb"><h3>Grade 4 Math</h3><p>Playful, interactive math lessons for kids, with friendly characters, worked examples, quick quizzes and rewards.</p><small>Education · Kids</small></div></article>
+</div>
+</section>
+
+<section id="about">
+<h2>About</h2>
+<div class="ab">
+<p class="stmt">I direct AI the way a studio directs a team: the concept comes first, the tools come second, and nothing ships until it looks right.</p>
+<ul class="dis">
+<li>Animation videos<span>Many styles, from characters to miniatures</span></li>
+<li>Ad reels and promo videos<span>Product teasers and campaign reels</span></li>
+<li>Motion graphics and logo motion<span>Animated brands and titles</span></li>
+<li>Professional video production<span>From concept to final edit</span></li>
+<li>Logos, business cards and posters<span>Brand identities</span></li>
+<li>Typography<span>Lettering and type-led layouts</span></li>
+<li>Packaging and product design<span>Concepts, sketches and renders</span></li>
+<li>3D modeling<span>Product models and renders</span></li>
+<li>Apps<span>Language, beauty and kids’ math</span></li>
+</ul>
+</div>
+<ol class="steps">
+<li><b>Concept</b><p>I start from the brief and define the idea, style and audience.</p></li>
+<li><b>Direct and generate</b><p>I steer the AI tools until the result matches the idea.</p></li>
+<li><b>Refine and deliver</b><p>I polish the details and prepare the work for its final use.</p></li>
+</ol>
+</section>
+
+<section id="contact">
+<h2>Have a project in mind?</h2>
+<p class="lead">I’m open to freelance projects and full-time roles. Send me a note.</p>
+<a class="mail" href="mailto:Mellinna020@gmail.com">Mellinna020@gmail.com</a>
+<p class="soc">Instagram: <a href="https://www.instagram.com/Indusvision_AI" target="_blank" rel="noopener">@Indusvision_AI</a></p>
+</section>
+
+<footer>© 2026 Indusvision AI</footer>
+
+<script>
+const $=s=>[...document.querySelectorAll(s)];
+const imgs=$('.g img');
+document.getElementById('cnt').textContent=imgs.length;
+const fill=(sel,list)=>{const t=list.map(i=>'<img src="'+i.src+'" alt="" decoding="async">').join('');document.querySelector(sel).innerHTML=t+t};
+fill('.r1',imgs.filter((_,i)=>i%2===0).slice(0,14));
+fill('.r2',imgs.filter((_,i)=>i%2===1).slice(0,14));
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+const lv=lb.querySelector('video');
+const closeLb=()=>{lb.classList.remove('on','v');lv.pause();lv.removeAttribute('src');lv.load()};
+$('.g').forEach(g=>g.addEventListener('click',()=>{const im=g.querySelector('img');li.src=im.src;li.alt=im.alt;if(g.dataset.v){lv.src=g.dataset.v;lv.poster=im.src;lb.classList.add('v');lv.play().catch(()=>{})}lb.classList.add('on')}));
+lv.addEventListener('click',e=>e.stopPropagation());
+lb.addEventListener('click',closeLb);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+$('.f button').forEach(b=>b.addEventListener('click',()=>{$('.f button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('.g').forEach(g=>g.classList.toggle('hide',b.dataset.f!=='all'&&g.dataset.c!==b.dataset.f))}));
+$('.more').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.grp');g.classList.toggle('cl');b.textContent=g.classList.contains('cl')?b.dataset.t:'Show less'}));
+</script>
+</body>
+</html>
