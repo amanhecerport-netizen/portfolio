@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:16px;font-family:"Instrument Sans",sans-serif;color:#fffdf7;background:radial-gradient(circle at 15% 0,#ffd9a044,#0000 55%),#1d5a45}
+body{min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:16px;font-family:"Instrument Sans",sans-serif;color:#fffdf7;background:radial-gradient(circle at 15% 0,#ffffff22,#0000 55%),#4a4852}
 #stage{width:100%;display:flex;justify-content:center;perspective:2200px;touch-action:pan-y;user-select:none}
 #book{position:relative;flex:none;width:var(--w);aspect-ratio:1.5;transform-style:preserve-3d;transition:translate .5s}
 .half{position:absolute;top:0;width:50%;height:100%}.L{left:0}.R{left:50%}
@@ -11,25 +11,29 @@ body{min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;justi
 .pg{container-type:inline-size;width:100%;height:100%;background:#fffdf7;color:#22201c;overflow:hidden}
 .in{height:100%;padding:9cqw;display:flex;flex-direction:column;gap:3.5cqw;font-size:4.4cqw;line-height:1.45}
 h1,h2{font-family:"Young Serif",serif;font-weight:400;line-height:1.1}h1{font-size:13cqw}h2{font-size:8.5cqw}
-.cover{background:#ff6b35;color:#2a1205;justify-content:flex-end}
-.full{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.cover{background:#5b3a8c;color:#fff;justify-content:flex-end}
+.full{width:100%;height:100%;object-fit:contain;background:#22201c;-webkit-user-drag:none}
 .clay{width:28cqw;aspect-ratio:1;object-fit:cover;border-radius:4cqw;filter:grayscale(1) contrast(.75) brightness(1.15) blur(.4px)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:1cqw 4cqw}dt{font-weight:700}
-a,.go{color:#14503c}.go{font:inherit;background:none;border:0;text-align:left;text-decoration:underline;cursor:pointer}
+a,.go{color:#4b2d7a}.go{font:inherit;background:none;border:0;text-align:left;text-decoration:underline;cursor:pointer}
 #turn{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;pointer-events:none}
 .s{position:absolute;top:0;height:100%;transform-origin:left;transform-style:preserve-3d}
 .f{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .f>.pg{position:absolute;top:0;width:900%}.f>i{position:absolute;inset:0;background:#000}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 nav button{font:inherit;color:#fffdf7;background:none;border:1px solid #fffdf7;border-radius:30px;min-width:44px;padding:9px 15px;cursor:pointer}
-:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
+:focus-visible{outline:3px solid #d9c2ff;outline-offset:2px}
 #live{font-size:14px}
+.pic{position:relative;height:100%}.play{position:absolute;left:50%;bottom:6cqw;translate:-50%;font:700 5cqw "Instrument Sans",sans-serif;background:#5b3a8c;color:#fff;border:0;border-radius:30px;padding:3cqw 6cqw;cursor:pointer;white-space:nowrap}
+dialog{margin:auto;border:0;padding:12px;width:min(720px,94vw);background:#22201c;color:#fff}dialog video{width:100%;max-height:75vh}
 </style></head><body>
 <main id="stage"><div id="book"><div class="half L" id="l"></div><div class="half R" id="r"></div><div id="turn" aria-hidden="true"></div></div></main>
 <nav aria-label="Pages"><button id="prev" aria-label="Previous page">←</button><button data-go="2">Contents</button><button data-go="3">Work</button><button data-go="19">About</button><button data-go="20">Contact</button><button id="next" aria-label="Next page">→</button></nav>
 <p id="live" aria-live="polite"></p>
+<dialog id="dlg"><form method="dialog"><button>Close</button></form><video id="vid" controls playsinline></video></dialog>
 <script>
-/* EDIT HERE: image number, title, two sentences, client, what was made, time. "—" = fill in. */
+/* EDIT HERE: image number, title, two sentences, client, what was made, time. "—" = fill in.
+   VIDEO: add it as a 7th item, for example ...,"Animation","—","video/001.mp4"], */
 const WORK=[
 [1,"Baghali Ghatogh","A short animation about a dish from northern Iran. The food is the star.","—","Animation","—"],
 [22,"One Day in Lisboa","An animated day in the city. Made as a short visual story.","—","Animation","—"],
@@ -44,7 +48,7 @@ const box=(h,c="")=>`<div class="in ${c}">${h}</div>`;
 const P=[box("<h1>Indusvision AI</h1><p>Brands, animation and apps</p>","cover"),
 box("<h2>Hello</h2><p>I make logos, animations, ads and apps. Everything is directed by me and made with AI.</p>"),
 box("<h2>Contents</h2>"+WORK.map((w,i)=>`<button class="go" data-go="${3+i*2}">${w[1]}</button>`).join("")),
-...WORK.flatMap(([n,t,d,c,m,h])=>[`<img class="full" src="${img(n)}" alt="${t}">`,box(`<h2>${t}</h2><p>${d}</p><dl><dt>Client</dt><dd>${c}</dd><dt>Made</dt><dd>${m}</dd><dt>Time</dt><dd>${h}</dd></dl><img class="clay" src="${img(n)}" alt="Clay-style version of ${t}">`)]),
+...WORK.flatMap(([n,t,d,c,m,h,v])=>[`<div class="pic"><img class="full" src="${img(n)}" alt="${t}">${v?`<button class="play" data-v="${v}">▶ Play video</button>`:""}</div>`,box(`<h2>${t}</h2><p>${d}</p><dl><dt>Client</dt><dd>${c}</dd><dt>Made</dt><dd>${m}</dd><dt>Time</dt><dd>${h}</dd></dl><img class="clay" src="${img(n)}" alt="Clay-style version of ${t}">`)]),
 box("<h2>About me</h2><p>The concept comes first, the tools second. Nothing ships until it looks right.</p>"),
 box('<h2>Have a project in mind?</h2><p><a href="mailto:Mellinna020@gmail.com">Mellinna020@gmail.com</a></p><p><a href="https://www.instagram.com/Indusvision_AI">@Indusvision_AI</a></p>'),
 box("<h2>Obrigada, thank you</h2>","cover")];
@@ -100,6 +104,8 @@ function step(d){
 }
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 addEventListener("keydown",e=>{if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)});
+addEventListener("click",e=>{const v=e.target.closest("[data-v]");if(v){$("vid").src=v.dataset.v;$("dlg").showModal();$("vid").play()}});
+$("dlg").onclose=()=>$("vid").pause();
 addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
 let x0=null,drag=null;
 $("stage").onpointerdown=e=>{if(!busy&&!e.target.closest("a,button"))x0=e.clientX};
