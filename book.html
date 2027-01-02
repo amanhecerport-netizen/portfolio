@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indusvision AI: portfolio book</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:16px;font-family:"Instrument Sans",sans-serif;color:#fffdf7;background:radial-gradient(circle at 15% 0,#ffd9a044,#0000 55%),#1d5a45}
+#stage{width:100%;display:flex;justify-content:center;perspective:2200px;touch-action:pan-y;user-select:none}
+#book{position:relative;flex:none;width:var(--w);aspect-ratio:1.5;transform-style:preserve-3d;transition:translate .5s}
+.half{position:absolute;top:0;width:50%;height:100%}.L{left:0}.R{left:50%}
+.half.L .pg{box-shadow:inset -18px 0 24px -18px #0007}.half.R .pg{box-shadow:inset 18px 0 24px -18px #0007}
+.pg{container-type:inline-size;width:100%;height:100%;background:#fffdf7;color:#22201c;overflow:hidden}
+.in{height:100%;padding:9cqw;display:flex;flex-direction:column;gap:3.5cqw;font-size:4.4cqw;line-height:1.45}
+h1,h2{font-family:"Young Serif",serif;font-weight:400;line-height:1.1}h1{font-size:13cqw}h2{font-size:8.5cqw}
+.cover{background:#ff6b35;color:#2a1205;justify-content:flex-end}
+.full{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.clay{width:28cqw;aspect-ratio:1;object-fit:cover;border-radius:4cqw;filter:grayscale(1) contrast(.75) brightness(1.15) blur(.4px)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:1cqw 4cqw}dt{font-weight:700}
+a,.go{color:#14503c}.go{font:inherit;background:none;border:0;text-align:left;text-decoration:underline;cursor:pointer}
+#turn{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;pointer-events:none}
+.s{position:absolute;top:0;height:100%;transform-origin:left;transform-style:preserve-3d}
+.f{position:absolute;inset:0 -.6px 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.f>.pg{position:absolute;top:0;width:900%}.f>i{position:absolute;inset:0;background:#000}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+nav button{font:inherit;color:#fffdf7;background:none;border:1px solid #fffdf7;border-radius:30px;min-width:44px;padding:9px 15px;cursor:pointer}
+:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
+#live{font-size:14px}
+</style></head><body>
+<main id="stage"><div id="book"><div class="half L" id="l"></div><div class="half R" id="r"></div><div id="turn" aria-hidden="true"></div></div></main>
+<nav aria-label="Pages"><button id="prev" aria-label="Previous page">←</button><button data-go="2">Contents</button><button data-go="3">Work</button><button data-go="19">About</button><button data-go="20">Contact</button><button id="next" aria-label="Next page">→</button></nav>
+<p id="live" aria-live="polite"></p>
+<script>
+/* EDIT HERE: image number, title, two sentences, client, what was made, time. "—" = fill in. */
+const WORK=[
+[1,"Baghali Ghatogh","A short animation about a dish from northern Iran. The food is the star.","—","Animation","—"],
+[22,"One Day in Lisboa","An animated day in the city. Made as a short visual story.","—","Animation","—"],
+[37,"Sneaker Teaser","A short teaser for a sneaker. Built to show the product.","—","Ad reel","—"],
+[55,"Amelie Pâtisserie","A logo for a pâtisserie. This piece shows how it took shape.","—","Logo design","—"],
+[48,"Saffron Packaging","A packaging concept for saffron. Designed around the product.","—","Packaging","—"],
+[77,"Olá","A gamified Portuguese course for Persian speakers. It has dialogues, audio and progress tracking.","—","Mobile app","—"],
+[78,"Beauty & Makeup Studio","A guided makeup learning app. It gives technique tips for your eye shape.","—","Mobile app","—"],
+[79,"Grade 4 Math","Playful math lessons for children. Short quizzes come with rewards.","—","Mobile app","—"]];
+const img=n=>"img/"+String(n).padStart(3,"0")+".jpg";
+const box=(h,c="")=>`<div class="in ${c}">${h}</div>`;
+const P=[box("<h1>Indusvision AI</h1><p>Brands, animation and apps</p>","cover"),
+box("<h2>Hello</h2><p>I make logos, animations, ads and apps. Everything is directed by me and made with AI.</p>"),
+box("<h2>Contents</h2>"+WORK.map((w,i)=>`<button class="go" data-go="${3+i*2}">${w[1]}</button>`).join("")),
+...WORK.flatMap(([n,t,d,c,m,h])=>[`<img class="full" src="${img(n)}" alt="${t}">`,box(`<h2>${t}</h2><p>${d}</p><dl><dt>Client</dt><dd>${c}</dd><dt>Made</dt><dd>${m}</dd><dt>Time</dt><dd>${h}</dd></dl><img class="clay" src="${img(n)}" alt="Clay-style version of ${t}">`)]),
+box("<h2>About me</h2><p>The concept comes first, the tools second. Nothing ships until it looks right.</p>"),
+box('<h2>Have a project in mind?</h2><p><a href="mailto:Mellinna020@gmail.com">Mellinna020@gmail.com</a></p><p><a href="https://www.instagram.com/Indusvision_AI">@Indusvision_AI</a></p>'),
+box("<h2>Obrigada, thank you</h2>","cover")];
+const N=P.length/2,$=id=>document.getElementById(id),still=matchMedia("(prefers-reduced-motion: reduce)"),phone=matchMedia("(max-width:700px)");
+let s=0,side=1,busy=false,W=0;
+const page=i=>P[i]?`<div class="pg">${P[i]}</div>`:"";
+function place(){
+ W=phone.matches?Math.min(innerWidth-32,440)*2:Math.min(innerWidth-48,(innerHeight-170)*1.5,1100);
+ const b=$("book");b.style.setProperty("--w",W+"px");
+ b.style.translate=phone.matches?(side?"-25%":"25%"):s==0?"-25%":s==N?"25%":"0";
+ b.style.transform=phone.matches?"none":"rotateX(8deg)";
+}
+function show(){
+ $("l").innerHTML=page(2*s-1);$("r").innerHTML=page(2*s);$("turn").innerHTML="";
+ $("l").style.filter=s?`drop-shadow(${-s*.5}px 2px 0 #cbc3b0)`:"";$("r").style.filter=s<N?`drop-shadow(${(N-s)*.5}px 2px 0 #cbc3b0)`:"";
+ place();
+ const vis=(phone.matches?[2*s-1+side]:[2*s-1,2*s]).filter(i=>P[i]).map(i=>i+1);
+ $("live").textContent=`Page ${vis.join(" and ")} of ${P.length}`;
+}
+function build(k){
+ $("l").innerHTML=page(2*k-1);$("r").innerHTML=page(2*k+2);
+ let host=$("turn");host.innerHTML="";const strips=[];
+ for(let i=0;i<9;i++){
+  const e=document.createElement("div");e.className="s";
+  e.style.cssText=i?"left:100%;width:100%":`left:0;width:${100/9}%`;
+  e.innerHTML=`<div class="f">${page(2*k)}<i></i></div><div class="f" style="transform:rotateY(180deg)">${page(2*k+1)}<i></i></div>`;
+  e.children[0].firstChild.style.left=-i*100+"%";e.children[1].firstChild.style.left=-(8-i)*100+"%";
+  host.appendChild(e);strips.push(e);host=e;
+ }
+ return (t,dir)=>{
+  const bend=dir*Math.sin(Math.PI*t)*(k==0||k==N-1?1:6);let total=0;
+  strips.forEach((e,i)=>{const a=i?bend*(.6+.6*Math.sin(Math.PI*i/9)):-180*t;total+=a;
+   e.style.transform=`rotateY(${a}deg)`;
+   const dark=(1-Math.abs(Math.cos(total*Math.PI/180)))*.4;
+   e.querySelectorAll(":scope>.f>i").forEach(x=>x.style.opacity=dark)});
+ };
+}
+function run(draw,from,to,dir,ms){return new Promise(done=>{const t0=performance.now();
+ (function f(now){const p=Math.max(0,Math.min(1,(now-t0)/ms)),q=p*p*(3-2*p);draw(from+(to-from)*q,dir);p<1?requestAnimationFrame(f):done()})(t0)})}
+async function flip(d,ms=700){
+ const draw=build(d>0?s:s-1);await run(draw,d>0?0:1,d>0?1:0,d,ms);s+=d;
+}
+async function go(p){
+ if(busy)return;busy=true;
+ const target=Math.ceil(p/2);side=p%2?0:1;
+ if(still.matches)s=target;
+ else{const many=Math.abs(target-s)>1;while(s!==target)await flip(Math.sign(target-s),many?180:700)}
+ show();busy=false;
+}
+function step(d){
+ const cur=phone.matches?2*s-1+side:d>0?2*s:2*s-1;
+ const p=cur+d;if(p>=0&&p<P.length)go(p);
+}
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+addEventListener("keydown",e=>{if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)});
+addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
+let x0=null,drag=null;
+$("stage").onpointerdown=e=>{if(!busy&&!e.target.closest("a,button"))x0=e.clientX};
+addEventListener("pointermove",e=>{
+ if(x0===null)return;const dx=e.clientX-x0;
+ if(!drag){if(Math.abs(dx)<10)return;const d=dx<0?1:-1;
+  if(phone.matches&&((d>0&&!side&&s)||(d<0&&side&&s<N))){x0=null;step(d);return}
+  if(d>0?s>=N:s<=0){x0=null;return}
+  busy=true;drag={d,draw:still.matches?null:build(d>0?s:s-1),p:0};}
+ drag.p=Math.max(0,Math.min(1,-dx*drag.d/(W*.6)));
+ drag.draw?.(drag.d>0?drag.p:1-drag.p,drag.d);
+});
+async function release(){
+ x0=null;if(!drag)return;const{d,draw,p}=drag;drag=null;
+ const over=p>1/3,at=d>0?p:1-p,end=(d>0)===over?1:0;
+ if(draw)await run(draw,at,end,d,300);
+ if(over){s+=d;side=d>0?0:1;if(s==0)side=1;if(s==N)side=0}
+ show();busy=false;
+}
+addEventListener("pointerup",release);addEventListener("pointercancel",release);
+addEventListener("resize",()=>{if(!busy)show()});
+show();
+</script></body></html>
